@@ -1,1 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina OS • O sistema operacional do seu negócio brasileiro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #7C3AED;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+        }
 
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-header {
+            font-size: 3.2rem;
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .premium-gradient {
+            background: linear-gradient(135deg, #7C3AED 0%, #C026D3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .metric {
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-preview {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .nav-link {
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            color: #C026D3;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7C3AED, #C026D3);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgb(124 58 237 / 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgb(124 58 237 / 0.4);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .mockup-shadow {
+            box-shadow: 0 35px 60px -15px rgb(0 0 0 / 0.5),
+                        0 0 0 1px rgba(124, 58, 237, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-slate-950/95 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center">
+                        <span class="text-white font-bold text-2xl tracking-tighter">L</span>
+                    </div>
+                    <div>
+                        <span class="font-display text-3xl font-semibold tracking-tighter">Lumina</span>
+                        <span class="font-display text-3xl font-semibold tracking-tighter text-violet-400">OS</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#recursos" class="nav-link text-slate-300 hover:text-white">Recursos</a>
+                    <a href="#como-funciona" class="nav-link text-slate-300 hover:text-white">Como funciona</a>
+                    <a href="#precos" class="nav-link text-slate-300 hover:text-white">Preços</a>
+                    <a href="#depoimentos" class="nav-link text-slate-300 hover:text-white">Depoimentos</a>
+                </div>
+
+                <div class="flex items-center gap-x-4">
+                    <!-- Login -->
+                    <button onclick="showLoginModal()"
+                            class="hidden md:block px-5 py-2.5 text-sm font-medium text-slate-300 hover:text-white transition-colors">
+                        Entrar
+                    </button>
+                    
+                    <!-- CTA Button -->
+                    <button onclick="scrollToSection('hero-cta')"
+                            class="px-6 py-2.5 text-sm font-semibold rounded-2xl bg-white text-slate-950 hover:bg-slate-100 transition-all active:scale-[0.985]">
+                        Teste grátis 14 dias
+                    </button>
+                    
+                    <!-- Mobile menu -->
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center text-slate-400 hover:text-white"
+                            onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="pt-20 pb-16 md:pt-28 md:pb-20 bg-slate-950 relative overflow-hidden">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="md:col-span-7 lg:col-span-7">
+                    <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl bg-white/5 border border-white/10 mb-6">
+                        <div class="flex -space-x-1">
+                            <div class="w-5 h-5 bg-emerald-500 rounded-full border border-slate-950"></div>
+                            <div class="w-5 h-5 bg-violet-500 rounded-full border border-slate-950"></div>
+                        </div>
+                        <span class="text-xs font-medium tracking-[1px] text-emerald-400">+180 NEGÓCIOS ATIVOS EM 2026</span>
+                    </div>
+
+                    <h1 class="text-6xl md:text-7xl lg:text-7xl font-semibold tracking-tighter leading-[1.05] mb-6">
+                        O sistema operacional<br>
+                        do seu <span class="premium-gradient">negócio brasileiro</span>.
+                    </h1>
+                    
+                    <p class="max-w-lg text-xl text-slate-400 mb-10">
+                        WhatsApp Business, Pix, Google Meu Negócio e IA que realmente entende o Brasil. 
+                        Tudo em uma única plataforma premium feita para donos de bar, restaurante e PMEs.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4" id="hero-cta">
+                        <button onclick="startFreeTrial()"
+                                class="btn-primary px-9 py-4 text-lg font-semibold rounded-3xl flex items-center justify-center gap-x-3 text-white">
+                            <span>Começar teste grátis de 14 dias</span>
+                        </button>
+                        
+                        <button onclick="watchDemo()"
+                                class="px-8 py-4 text-lg font-medium rounded-3xl border border-white/20 hover:bg-white/5 flex items-center justify-center gap-x-3 transition-all">
+                            <i class="fa-solid fa-play mr-2"></i>
+                            <span>Ver demo de 2 minutos</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-x-6 mt-8 text-sm">
+                        <div class="flex items-center gap-x-2 text-emerald-400">
+                            <i class="fa-solid fa-check"></i>
+                            <span class="font-medium">Sem cartão de crédito</span>
+                        </div>
+                        <div class="text-slate-500">•</div>
+                        <div class="text-slate-400">Cancele quando quiser</div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Device Mockup -->
+                <div class="md:col-span-5 lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-[380px]">
+                        <!-- Laptop mock -->
+                        <div class="dashboard-preview bg-slate-900 border border-white/10 rounded-3xl p-3 shadow-2xl">
+                            <div class="bg-slate-950 rounded-2xl overflow-hidden border border-white/10">
+                                <!-- Mini dashboard header -->
+                                <div class="px-5 py-3.5 bg-slate-900 flex items-center justify-between border-b border-white/10">
+                                    <div class="flex items-center gap-x-2">
+                                        <div class="w-7 h-7 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-xl flex items-center justify-center">
+                                            <span class="text-[10px] font-bold text-white">L</span>
+                                        </div>
+                                        <span class="font-semibold text-sm">Lumina OS</span>
+                                    </div>
+                                    <div class="flex items-center gap-x-1 text-xs">
+                                        <div class="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-full text-[10px] font-medium">Online</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Mini metrics -->
+                                <div class="p-5 grid grid-cols-3 gap-3">
+                                    <div class="bg-slate-900 border border-white/10 rounded-2xl p-3 text-center">
+                                        <div class="text-xs text-slate-500">Leads hoje</div>
+                                        <div class="text-3xl font-semibold text-white mt-1">47</div>
+                                        <div class="text-[10px] text-emerald-400 flex items-center justify-center gap-1 mt-1">
+                                            <i class="fa-solid fa-arrow-trend-up"></i> +18%
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-900 border border-white/10 rounded-2xl p-3 text-center">
+                                        <div class="text-xs text-slate-500">Vendas Pix</div>
+                                        <div class="text-3xl font-semibold text-white mt-1">R$ 8.4k</div>
+                                        <div class="text-[10px] text-emerald-400 flex items-center justify-center gap-1 mt-1">
+                                            <i class="fa-solid fa-arrow-trend-up"></i> +31%
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-900 border border-white/10 rounded-2xl p-3 text-center">
+                                        <div class="text-xs text-slate-500">Chamadas GMB</div>
+                                        <div class="text-3xl font-semibold text-white mt-1">23</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone floating -->
+                        <div class="absolute -bottom-6 -right-6 w-[148px] bg-slate-900 border border-white/10 rounded-3xl p-2 shadow-2xl">
+                            <div class="bg-slate-950 rounded-[20px] p-3 border border-white/10">
+                                <div class="flex justify-between items-center px-1 mb-3">
+                                    <div class="text-xs font-medium">Chat Unificado</div>
+                                    <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                                </div>
+                                
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex gap-2">
+                                        <div class="flex-1 bg-white/5 rounded-2xl px-3 py-2 text-[10px]">
+                                            Olá! Quero reservar para 4 pessoas amanhã às 20h
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <div class="bg-violet-600 text-white px-3 py-1.5 rounded-2xl text-[10px] max-w-[75%]">
+                                            Perfeito! Posso te mandar o link do Pix?
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="border-y border-white/10 bg-slate-900/50 py-6">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center items-center gap-x-10 gap-y-4 text-sm">
+                <div class="flex items-center gap-x-3 text-slate-400">
+                    <span class="font-medium">Usado por</span> 
+                    <span class="font-semibold text-white">180+ negócios</span>
+                    <span class="text-emerald-400">em 2026</span>
+                </div>
+                <div class="hidden md:block w-px h-3 bg-white/20"></div>
+                <div class="flex items-center gap-x-2 text-xs uppercase tracking-widest text-slate-400">
+                    <span>Recife • São Paulo • Rio de Janeiro • Florianópolis</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECURSOS -->
+    <section id="recursos" class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="text-center mb-14">
+            <span class="text-violet-400 text-sm font-semibold tracking-[2px]">FEITO PARA O BRASIL REAL</span>
+            <h2 class="section-header tracking-tight mt-3">Tudo que seu negócio precisa.<br>Em um só lugar.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Feature 1 -->
+            <div class="feature-card glass border border-white/10 rounded-3xl p-8 group">
+                <div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-violet-600/10 text-violet-400 mb-6 group-hover:bg-violet-600/20 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-4xl"></i>
+                </div>
+                <h3 class="font-semibold text-2xl tracking-tight mb-3">Chat + WhatsApp Business</h3>
+                <p class="text-slate-400 leading-relaxed">Mensagens dos clientes chegam automaticamente. Responda, envie Pix e gerencie tudo sem sair da plataforma.</p>
+                <div class="mt-6 text-xs flex items-center gap-x-2 text-emerald-400">
+                    <i class="fa-solid fa-check"></i> 
+                    <span>API oficial do WhatsApp</span>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card glass border border-white/10 rounded-3xl p-8 group">
+                <div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-emerald-600/10 text-emerald-400 mb-6 group-hover:bg-emerald-600/20 transition-colors">
+                    <i class="fa-solid fa-qrcode text-4xl"></i>
+                </div>
+                <h3 class="font-semibold text-2xl tracking-tight mb-3">Pix &amp; Pagamentos</h3>
+                <p class="text-slate-400 leading-relaxed">Gere links de pagamento automáticos, acompanhe confirmações em tempo real e feche vendas mais rápido.</p>
+                <div class="mt-6 text-xs flex items-center gap-x-2 text-emerald-400">
+                    <i class="fa-solid fa-check"></i> 
+                    <span>Integrado com Pix</span>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card glass border border-white/10 rounded-3xl p-8 group">
+                <div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-blue-600/10 text-blue-400 mb-6 group-hover:bg-blue-600/20 transition-colors">
+                    <i class="fa-brands fa-google text-4xl"></i>
+                </div>
+                <h3 class="font-semibold text-2xl tracking-tight mb-3">Google Meu Negócio + IA</h3>
+                <p class="text-slate-400 leading-relaxed">Acompanhe chamadas, reviews e publique posts automáticos com IA que soa 100% brasileiro.</p>
+                <div class="mt-6 text-xs flex items-center gap-x-2 text-emerald-400">
+                    <i class="fa-solid fa-check"></i> 
+                    <span>Posts automáticos com IA</span>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-card glass border border-white/10 rounded-3xl p-8 group">
+                <div class="w-14 h-14 flex items-center justify-center rounded-2xl bg-fuchsia-600/10 text-fuchsia-400 mb-6 group-hover:bg-fuchsia-600/20 transition-colors">
+                    <i class="fa-solid fa-users text-4xl"></i>
+                </div>
+                <h3 class="font-semibold text-2xl tracking-tight mb-3">Equipe &amp; Operações</h3>
+                <p class="text-slate-400 leading-relaxed">Kanban de pedidos, tarefas da equipe, relatórios e tudo que seu time precisa para operar sem confusão.</p>
+                <div class="mt-6 text-xs flex items-center gap-x-2 text-emerald-400">
+                    <i class="fa-solid fa-check"></i> 
+                    <span>Feito para equipes pequenas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA + DEMO INTERATIVA -->
+    <section id="como-funciona" class="bg-slate-900 border-y border-white/10 py-20">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-violet-400 text-sm font-semibold tracking-[2px]">SIMPLE. PODEROSO. BRASILEIRO.</span>
+                    <h2 class="section-header tracking-tight mt-4">Funciona em 3 passos.<br>Resultados desde o dia 1.</h2>
+                    
+                    <div class="space-y-8 mt-10">
+                        <div class="flex gap-5">
+                            <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-violet-600 flex items-center justify-center text-white font-semibold">1</div>
+                            <div>
+                                <div class="font-semibold">Conecte seu WhatsApp Business</div>
+                                <div class="text-slate-400 text-sm mt-1">Em menos de 2 minutos. Sem complicação.</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-violet-600 flex items-center justify-center text-white font-semibold">2</div>
+                            <div>
+                                <div class="font-semibold">Conecte seu Google Meu Negócio</div>
+                                <div class="text-slate-400 text-sm mt-1">Sincronizamos chamadas, reviews e fotos automaticamente.</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="w-9 h-9 flex-shrink-0 rounded-2xl bg-violet-600 flex items-center justify-center text-white font-semibold">3</div>
+                            <div>
+                                <div class="font-semibold">Comece a usar e veja os resultados</div>
+                                <div class="text-slate-400 text-sm mt-1">Seus clientes já estão falando com você. Agora com muito mais eficiência.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Demo -->
+                <div class="lg:col-span-7">
+                    <div class="glass border border-white/10 rounded-3xl p-2 shadow-xl">
+                        <div class="bg-slate-950 rounded-[22px] p-6">
+                            <div class="flex justify-between items-center mb-5 px-1">
+                                <div>
+                                    <span class="font-semibold">Demo Interativa • Lumina OS</span>
+                                </div>
+                                <div class="text-xs px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-full font-medium">AO VIVO</div>
+                            </div>
+
+                            <!-- Interactive Mini Dashboard -->
+                            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                                <!-- Metrics -->
+                                <div class="md:col-span-2 space-y-3">
+                                    <div onclick="incrementMetric(this)" class="cursor-pointer bg-slate-900 hover:bg-slate-800 transition-colors border border-white/10 rounded-2xl p-4">
+                                        <div class="flex justify-between text-xs text-slate-400">
+                                            <span>Leads esta semana</span>
+                                        </div>
+                                        <div class="flex items-baseline gap-2 mt-1">
+                                            <span id="leads-count" class="text-5xl font-semibold">47</span>
+                                            <span class="text-emerald-400 text-sm font-medium">+12%</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div onclick="incrementMetric(this)" class="cursor-pointer bg-slate-900 hover:bg-slate-800 transition-colors border border-white/10 rounded-2xl p-4">
+                                        <div class="flex justify-between text-xs text-slate-400">
+                                            <span>Vendas via Pix hoje</span>
+                                        </div>
+                                        <div class="flex items-baseline gap-2 mt-1">
+                                            <span id="pix-count" class="text-5xl font-semibold">R$ 8.4k</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chat simulation -->
+                                <div class="md:col-span-3 bg-slate-900 border border-white/10 rounded-2xl p-4">
+                                    <div class="text-xs text-slate-400 mb-3 px-1 flex items-center justify-between">
+                                        <span>Chat Unificado • 3 mensagens novas</span>
+                                        <span class="text-emerald-400"><i class="fa-brands fa-whatsapp"></i></span>
+                                    </div>
+                                    
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex gap-2">
+                                            <div class="flex-1 bg-white/5 rounded-2xl px-4 py-2.5 text-xs">
+                                                Boa noite! Vocês têm mesa para 6 pessoas às 21h?
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-end">
+                                            <div class="bg-violet-600 px-4 py-2 rounded-2xl text-xs max-w-[80%]">
+                                                Claro! Posso te enviar o link do Pix da reserva agora.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button onclick="simulateWhatsAppReply()"
+                                            class="mt-4 w-full py-2.5 text-xs font-medium rounded-2xl border border-white/20 hover:bg-white/5 transition-colors flex items-center justify-center gap-x-2">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                        <span>Responder via WhatsApp</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- AI Post Generator -->
+                            <div class="mt-4 border border-white/10 rounded-2xl p-4 bg-slate-900">
+                                <div class="flex items-center justify-between mb-3 px-1">
+                                    <div class="text-sm font-medium">Gerador de Post com IA • Google Meu Negócio</div>
+                                </div>
+                                <button onclick="generateAIPost()"
+                                        class="w-full py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-sm font-semibold flex items-center justify-center gap-x-2 hover:brightness-110 transition-all">
+                                    <i class="fa-solid fa-magic mr-2"></i>
+                                    <span>Gerar post automático para hoje</span>
+                                </button>
+                                <div id="ai-post-result" class="hidden mt-4 text-xs bg-slate-950 border border-white/10 p-4 rounded-2xl text-slate-300">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREÇOS -->
+    <section id="precos" class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <span class="text-violet-400 font-semibold tracking-[2px] text-sm">PLANOS SIMPLES E TRANSPARENTES</span>
+            <h2 class="section-header tracking-tight mt-2">Escolha o plano ideal para o seu negócio</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <!-- Starter -->
+            <div class="glass border border-white/10 rounded-3xl p-8 flex flex-col">
+                <div>
+                    <div class="font-semibold text-xl">Starter</div>
+                    <div class="mt-1 text-5xl font-semibold tracking-tighter">R$ 149</div>
+                    <div class="text-slate-400 text-sm">por mês • cobrado anualmente</div>
+                </div>
+                
+                <ul class="mt-8 space-y-3 text-sm flex-1">
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>1 WhatsApp Business</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Google Meu Negócio integrado</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Até 3 usuários</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Kanban básico de pedidos</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Suporte por chat</span></li>
+                </ul>
+                
+                <button onclick="startFreeTrial()"
+                        class="mt-auto w-full py-3.5 rounded-2xl border border-white/30 hover:bg-white/5 font-medium transition-all">
+                    Começar teste grátis
+                </button>
+            </div>
+
+            <!-- Pro - Most Popular -->
+            <div class="glass border-2 border-violet-500 rounded-3xl p-8 flex flex-col relative">
+                <div class="absolute -top-3 right-8 bg-violet-600 text-white text-xs font-bold px-5 py-1 rounded-full tracking-wider">MAIS ESCOLHIDO</div>
+                
+                <div>
+                    <div class="font-semibold text-xl">Pro</div>
+                    <div class="mt-1 text-5xl font-semibold tracking-tighter">R$ 349</div>
+                    <div class="text-slate-400 text-sm">por mês • cobrado anualmente</div>
+                </div>
+                
+                <ul class="mt-8 space-y-3 text-sm flex-1">
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Tudo do Starter</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>WhatsApp ilimitado</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>IA para posts e respostas automáticas</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Relatórios avançados + Pix automático</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Até 10 usuários</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Suporte prioritário + onboarding</span></li>
+                </ul>
+                
+                <button onclick="startFreeTrial()"
+                        class="mt-auto w-full py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 font-semibold text-white transition-all hover:brightness-105">
+                    Começar teste grátis de 14 dias
+                </button>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="glass border border-white/10 rounded-3xl p-8 flex flex-col">
+                <div>
+                    <div class="font-semibold text-xl">Enterprise</div>
+                    <div class="mt-1 text-5xl font-semibold tracking-tighter">R$ 799</div>
+                    <div class="text-slate-400 text-sm">por mês • sob medida</div>
+                </div>
+                
+                <ul class="mt-8 space-y-3 text-sm flex-1">
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Tudo do Pro</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Múltiplas unidades / filiais</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Integração com sistemas contábeis</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>IA personalizada + treinamento</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Gerente de sucesso dedicado</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>API e white-label</span></li>
+                </ul>
+                
+                <button onclick="contactSales()"
+                        class="mt-auto w-full py-3.5 rounded-2xl border border-white/30 hover:bg-white/5 font-medium transition-all">
+                    Falar com vendas
+                </button>
+            </div>
+        </div>
+        
+        <p class="text-center text-xs text-slate-500 mt-8">Todos os planos incluem atualização ilimitada + suporte em português.</p>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" class="max-w-screen-xl mx-auto px-6 py-16">
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-semibold tracking-tight">Donos de negócio reais.<br>Resultados reais.</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass border border-white/10 p-8 rounded-3xl">
+                <div class="flex gap-1 text-amber-400 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="italic">"Antes eu perdia metade do dia respondendo WhatsApp. Hoje o Lumina OS organiza tudo e ainda gera os posts do Google automaticamente. Melhor investimento que fiz esse ano."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-9 h-9 bg-slate-700 rounded-full"></div>
+                    <div>
+                        <div class="font-medium text-sm">Carlos Mendes</div>
+                        <div class="text-xs text-slate-500">Dono • Boteco do Carlos • Recife</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass border border-white/10 p-8 rounded-3xl">
+                <div class="flex gap-1 text-amber-400 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p class="italic">"O Kanban de pedidos mudou nosso restaurante. A cozinha agora sabe exatamente o que está acontecendo e as vendas via Pix aumentaram 40% no primeiro mês."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-9 h-9 bg-slate-700 rounded-full"></div>
+                    <div>
+                        <div class="font-medium text-sm">Ana Paula Ribeiro</div>
+                        <div class="text-xs text-slate-500">Sócia • La Bella Trattoria • São Paulo</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass border border-white/10 p-8 rounded-3xl">
+                <div class="flex gap-1 text-amber-400 mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="italic">"Consegui integrar Google Meu Negócio + WhatsApp + Pix em uma única ferramenta. O suporte é excelente e a IA de posts já salvou várias noites de trabalho."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-9 h-9 bg-slate-700 rounded-full"></div>
+                    <div>
+                        <div class="font-medium text-sm">Rafael Costa</div>
+                        <div class="text-xs text-slate-500">Gerente • Bar do Mercado • Rio de Janeiro</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="max-w-screen-xl mx-auto px-6 pb-20">
+        <div class="glass border border-white/10 rounded-3xl p-12 md:p-16 text-center bg-gradient-to-br from-slate-900 to-slate-950">
+            <h2 class="text-5xl font-semibold tracking-tighter">Pronto para transformar<br>como você gerencia seu negócio?</h2>
+            <p class="mt-4 text-xl text-slate-400 max-w-md mx-auto">Teste o Lumina OS por 14 dias. Sem compromisso. Sem cartão.</p>
+            
+            <div class="mt-9 flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="startFreeTrial()" 
+                        class="btn-primary px-10 py-4 text-lg font-semibold rounded-3xl text-white">
+                    Começar meu teste grátis agora
+                </button>
+                <button onclick="contactSales()" 
+                        class="px-8 py-4 text-lg font-medium rounded-3xl border border-white/20 hover:bg-white/5">
+                    Falar com um especialista
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 py-10 text-sm text-slate-400">
+        <div class="max-w-screen-xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-y-4">
+            <div>© 2026 Lumina Digital • Feito com ❤️ no Brasil</div>
+            <div class="flex gap-x-6">
+                <a href="#" class="hover:text-white">Privacidade</a>
+                <a href="#" class="hover:text-white">Termos</a>
+                <a href="#" class="hover:text-white">Suporte</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SUCCESS MODAL -->
+    <div id="success-modal" onclick="hideSuccessModal()" class="hidden fixed inset-0 bg-black/70 z-[100] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="glass border border-white/10 rounded-3xl max-w-md w-full p-8 text-center">
+            <div class="mx-auto w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-check text-emerald-400 text-4xl"></i>
+            </div>
+            <h3 class="text-3xl font-semibold tracking-tight">Obrigado!</h3>
+            <p class="mt-3 text-slate-300">Recebemos seu interesse. Um especialista entrará em contato via WhatsApp em até 2 horas.</p>
+            
+            <div class="mt-8 flex flex-col gap-3">
+                <button onclick="openWhatsApp()" 
+                        class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 transition-colors text-white font-semibold rounded-2xl flex items-center justify-center gap-x-2">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Falar agora no WhatsApp</span>
+                </button>
+                <button onclick="hideSuccessModal()" 
+                        class="w-full py-3 text-sm text-slate-400 hover:text-white">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" onclick="hideLoginModal()" class="hidden fixed inset-0 bg-black/70 z-[100] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="glass border border-white/10 rounded-3xl max-w-sm w-full p-8">
+            <h3 class="text-2xl font-semibold tracking-tight">Entrar no Lumina OS</h3>
+            <p class="text-sm text-slate-400 mt-1">Acesse sua conta</p>
+            
+            <div class="mt-6 space-y-4">
+                <div>
+                    <label class="text-xs text-slate-400 block mb-1.5">E-mail ou WhatsApp</label>
+                    <input type="text" value="david@lumina.digital" class="w-full bg-slate-900 border border-white/20 rounded-2xl px-5 py-3 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400 block mb-1.5">Senha</label>
+                    <input type="password" value="demo2026" class="w-full bg-slate-900 border border-white/20 rounded-2xl px-5 py-3 text-sm">
+                </div>
+            </div>
+            
+            <button onclick="loginDemo()" 
+                    class="mt-6 w-full py-3.5 bg-white text-slate-950 font-semibold rounded-2xl">
+                Entrar na demonstração
+            </button>
+            
+            <p class="text-center text-xs mt-5 text-slate-500">Modo demonstração • Sem dados reais</p>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#7C3AED');
+        }
+
+        // Navbar scroll effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+            });
+        }
+
+        // Smooth scroll
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                // Fallback to hero cta
+                document.getElementById('hero-cta').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Start Free Trial
+        function startFreeTrial() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Simulate saving lead
+            const leads = JSON.parse(localStorage.getItem('lumina_leads') || '[]');
+            leads.push({
+                timestamp: new Date().toISOString(),
+                type: 'trial_signup'
+            });
+            localStorage.setItem('lumina_leads', JSON.stringify(leads));
+        }
+
+        function hideSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // WhatsApp integration (real functional)
+        function openWhatsApp() {
+            const message = encodeURIComponent("Olá! Acabei de me interessar pelo Lumina OS e gostaria de saber mais sobre o teste grátis.");
+            window.open(`https://wa.me/5511975321113?text=${message}`, '_blank');
+        }
+
+        function simulateWhatsAppReply() {
+            const btn = event.currentTarget;
+            const originalText = event.target.innerHTML;
+            
+            const container = event.target.parentElement;
+            container.innerHTML = `
+                <div class="flex items-center justify-center gap-x-2 text-emerald-400 text-sm py-1">
+                    <i class="fa-solid fa-check-circle"></i> 
+                    <span>Mensagem enviada para o WhatsApp do cliente!</span>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                // Revert or show success
+                if (container) {
+                    container.innerHTML = `
+                        <div class="text-center text-xs text-emerald-400 py-1">
+                            <i class="fa-solid fa-check-double"></i> Cliente respondeu em 47 segundos
+                        </div>
+                    `;
+                }
+            }, 2200);
+        }
+
+        // Interactive metrics
+        function incrementMetric(element) {
+            const numberEl = element.querySelector('span.text-5xl, span[id]');
+            
+            if (!numberEl) return;
+            
+            let currentValue = parseInt(numberEl.innerText.replace(/[^0-9]/g, '')) || 47;
+            
+            if (numberEl.id === 'leads-count') {
+                currentValue += Math.floor(Math.random() * 3) + 2;
+                numberEl.innerText = currentValue;
+            } else if (numberEl.id === 'pix-count') {
+                const current = parseInt(numberEl.innerText.replace(/[^0-9]/g, '')) || 8400;
+                const newVal = current + Math.floor(Math.random() * 1200) + 800;
+                numberEl.innerText = 'R$ ' + (newVal / 1000).toFixed(1) + 'k';
+            } else {
+                currentValue += 1;
+                numberEl.innerText = currentValue;
+            }
+            
+            // Visual feedback
+            numberEl.style.transition = 'none';
+            numberEl.style.transform = 'scale(1.15)';
+            setTimeout(() => {
+                numberEl.style.transition = 'all 0.3s ease';
+                numberEl.style.transform = 'scale(1)';
+            }, 80);
+        }
+
+        // AI Post Generator (functional demo)
+        function generateAIPost() {
+            const resultContainer = document.getElementById('ai-post-result');
+            resultContainer.classList.remove('hidden');
+            resultContainer.innerHTML = `
+                <div class="animate-pulse">
+                    <div class="h-3 bg-white/10 rounded w-3/4 mb-2"></div>
+                    <div class="h-3 bg-white/10 rounded w-5/6 mb-2"></div>
+                    <div class="h-3 bg-white/10 rounded w-2/3"></div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                const posts = [
+                    "Hoje o nosso especial é a Picanha na Brasa com farofa crocante e molho especial da casa. Reserve sua mesa! 🔥 #LuminaOS",
+                    "Boa noite, Recife! Ainda temos vagas para grupos de até 8 pessoas. Venha curtir o melhor chopp gelado da região. 🍻",
+                    "Obrigado pelo carinho de sempre! Seu feedback faz toda diferença. Volte sempre! ❤️ #GoogleMeuNegocio"
+                ];
+                
+                const randomPost = posts[Math.floor(Math.random() * posts.length)];
+                
+                resultContainer.innerHTML = `
+                    <div class="text-xs leading-relaxed">
+                        <div class="font-medium text-emerald-400 mb-2 flex items-center gap-x-2">
+                            <i class="fa-solid fa-magic"></i> 
+                            <span>Post gerado com IA • pronto para publicar</span>
+                        </div>
+                        <div class="bg-slate-950 border border-white/10 p-4 rounded-2xl text-slate-200">
+                            ${randomPost}
+                        </div>
+                        <div class="flex gap-2 mt-3">
+                            <button onclick="copyToClipboard(this)" class="text-xs flex-1 py-2 rounded-xl border border-white/20 hover:bg-white/5 transition-colors">Copiar texto</button>
+                            <button onclick="publishToGMB(this)" class="text-xs flex-1 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 transition-colors text-white font-medium">Publicar no Google</button>
+                        </div>
+                    </div>
+                `;
+            }, 1350);
+        }
+
+        function copyToClipboard(element) {
+            const text = element.parentElement.parentElement.querySelector('.bg-slate-950').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const original = element.innerHTML;
+                element.innerHTML = 'Copiado!';
+                setTimeout(() => {
+                    element.innerHTML = original;
+                }, 1800);
+            });
+        }
+
+        function publishToGMB(element) {
+            const originalText = element.innerHTML;
+            element.innerHTML = `<span class="flex items-center justify-center gap-x-2"><i class="fa-solid fa-check"></i> Publicado!</span>`;
+            element.disabled = true;
+            
+            setTimeout(() => {
+                element.innerHTML = originalText;
+                element.disabled = false;
+                alert("Post publicado com sucesso no Google Meu Negócio! (Simulação)");
+            }, 2100);
+        }
+
+        // Demo video modal (simple)
+        function watchDemo() {
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 bg-black/80 z-[110] flex items-center justify-center p-4`;
+            modal.innerHTML = `
+                <div class="max-w-4xl w-full">
+                    <div class="flex justify-between items-center mb-3 px-2">
+                        <div class="text-white font-medium">Demo • Lumina OS (2 min)</div>
+                        <button class="text-white/70 hover:text-white text-3xl leading-none" onclick="this.closest('.fixed').remove()">&times;</button>
+                    </div>
+                    
+                    <div class="aspect-video bg-slate-900 rounded-3xl flex items-center justify-center border border-white/10 relative overflow-hidden">
+                        <div class="text-center">
+                            <div class="mx-auto w-20 h-20 flex items-center justify-center bg-white/10 rounded-full mb-4">
+                                <i class="fa-solid fa-play text-white text-4xl ml-1"></i>
+                            </div>
+                            <div class="text-white text-xl font-medium">Reproduzindo demonstração...</div>
+                            <div class="text-sm text-slate-400 mt-1">Em um ambiente real, aqui estaria o vídeo explicativo</div>
+                            
+                            <div class="mt-6 text-xs px-4">
+                                <div class="inline-flex items-center gap-x-2 bg-white/10 px-4 py-2 rounded-2xl">
+                                    <div class="w-2 h-2 bg-emerald-400 animate-pulse rounded-full"></div>
+                                    <span>Funcionalidades mostradas: Chat + WhatsApp • Pix • Google Meu Negócio • Kanban</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button onclick="this.closest('.fixed').remove(); startFreeTrial()" 
+                                class="text-sm text-violet-400 hover:text-violet-300 font-medium">
+                            Quero testar agora →
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Login demo
+        function showLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        function loginDemo() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            
+            // Simulate login success
+            setTimeout(() => {
+                const success = document.createElement('div');
+                success.className = `fixed bottom-6 right-6 bg-emerald-600 text-white px-6 py-3 rounded-2xl flex items-center gap-x-3 shadow-xl z-[120]`;
+                success.innerHTML = `
+                    <i class="fa-solid fa-check-circle"></i> 
+                    <span class="font-medium">Login realizado com sucesso! (Modo demonstração)</span>
+                `;
+                document.body.appendChild(success);
+                
+                setTimeout(() => {
+                    success.style.transition = 'all 0.4s ease';
+                    success.style.opacity = '0';
+                    setTimeout(() => success.remove(), 300);
+                }, 2600);
+            }, 300);
+        }
+
+        function contactSales() {
+            const message = encodeURIComponent("Olá! Gostaria de falar sobre o plano Enterprise do Lumina OS.");
+            window.open(`https://wa.me/5511975321113?text=${message}`, '_blank');
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const nav = document.querySelector('nav');
+            const menu = document.createElement('div');
+            menu.className = `fixed inset-0 bg-black/95 z-[200] md:hidden flex flex-col`;
+            menu.innerHTML = `
+                <div class="p-6 flex justify-between items-center border-b border-white/10">
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-9 h-9 bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-2xl flex items-center justify-center">
+                            <span class="font-bold text-white text-2xl">L</span>
+                        </div>
+                        <span class="font-display text-3xl font-semibold tracking-tighter">Lumina OS</span>
+                    </div>
+                    <button class="text-3xl text-white/70" onclick="this.closest('.fixed').remove()">×</button>
+                </div>
+                
+                <div class="px-6 py-8 space-y-2 text-lg">
+                    <a href="#recursos" class="block py-3 px-4 hover:bg-white/5 rounded-2xl">Recursos</a>
+                    <a href="#como-funciona" class="block py-3 px-4 hover:bg-white/5 rounded-2xl">Como funciona</a>
+                    <a href="#precos" class="block py-3 px-4 hover:bg-white/5 rounded-2xl">Preços</a>
+                    <a href="#depoimentos" class="block py-3 px-4 hover:bg-white/5 rounded-2xl">Depoimentos</a>
+                </div>
+                
+                <div class="mt-auto p-6 border-t border-white/10">
+                    <button onclick="startFreeTrial(); this.closest('.fixed').remove()" 
+                            class="w-full py-4 bg-white text-slate-950 font-semibold rounded-2xl">
+                        Teste grátis 14 dias
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(menu);
+        }
+
+        // Keyboard shortcuts & init
+        function initKeyboardShortcuts() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "?" && document.activeElement.tagName === "BODY") {
+                    e.preventDefault();
+                    const demoSection = document.getElementById('como-funciona');
+                    demoSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            // Easter egg: press L three times to open login
+            let lCount = 0;
+            document.addEventListener('keypress', function(e) {
+                if (e.key.toLowerCase() === 'l') {
+                    lCount++;
+                    if (lCount === 3) {
+                        lCount = 0;
+                        const loginModal = document.getElementById('login-modal');
+                        if (loginModal) loginModal.classList.remove('hidden');
+                    }
+                } else {
+                    lCount = 0;
+                }
+            });
+        }
+
+        // Initialize everything
+        function initializePage() {
+            initializeTailwind();
+            initNavbar();
+            initKeyboardShortcuts();
+            
+            // Seed some demo leads
+            if (!localStorage.getItem('lumina_leads')) {
+                localStorage.setItem('lumina_leads', JSON.stringify([]));
+            }
+            
+            // Random subtle animation on metrics
+            setTimeout(() => {
+                const metrics = document.querySelectorAll('#como-funciona .bg-slate-900');
+                metrics.forEach((m, i) => {
+                    setTimeout(() => {
+                        m.style.transition = 'box-shadow 0.6s ease';
+                        m.style.boxShadow = '0 0 0 1px rgba(124, 58, 237, 0.15)';
+                        setTimeout(() => {
+                            m.style.boxShadow = 'none';
+                        }, 900);
+                    }, i * 280);
+                });
+            }, 1800);
+            
+            console.log('%c[Lumina OS] Landing page funcional carregada com sucesso.', 'color:#64748b');
+        }
+
+        // Boot
+        window.onload = initializePage;
+    </script>
+</body>
+</html>
